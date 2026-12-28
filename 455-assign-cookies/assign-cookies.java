@@ -1,30 +1,21 @@
 class Solution {
     public int findContentChildren(int[] g, int[] s) {
-        HashMap<Integer, Integer> map = new HashMap<>();
+        TreeMap<Integer, Integer> map = new TreeMap<>();
         int childrenSatisfied = 0;
         
         for (int num : s) {
             map.put(num, map.getOrDefault(num, 0) + 1);
         }
         
-        for (int i = 0; i < g.length; i++) {
-            int num = g[i];
+        for (int greed : g) {
+            // Finds the smallest cookie size >= greed (or null if none exists)
+            Integer cookie = map.ceilingKey(greed);
             
-            // Find the smallest key in the map that is >= num
-            int bestCookie = Integer.MAX_VALUE;
-            for (int key : map.keySet()) {
-                if (key >= num && key < bestCookie) {
-                    bestCookie = key;
-                }
-            }
-            
-            // If we found a valid cookie, use it and update the map
-            if (bestCookie != Integer.MAX_VALUE) {
-                childrenSatisfied += 1;
-                map.put(bestCookie, map.get(bestCookie) - 1);
-                
-                if (map.get(bestCookie) == 0) {
-                    map.remove(bestCookie);
+            if (cookie != null) {
+                childrenSatisfied++;
+                map.put(cookie, map.get(cookie) - 1);
+                if (map.get(cookie) == 0) {
+                    map.remove(cookie);
                 }
             }
         }
