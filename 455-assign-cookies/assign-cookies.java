@@ -1,25 +1,18 @@
 class Solution {
     public int findContentChildren(int[] g, int[] s) {
-        TreeMap<Integer, Integer> map = new TreeMap<>();
-        int childrenSatisfied = 0;
+        Arrays.sort(g);
+        Arrays.sort(s);
         
-        for (int num : s) {
-            map.put(num, map.getOrDefault(num, 0) + 1);
-        }
+        int child = 0;  // Pointer for greed array g
+        int cookie = 0; // Pointer for cookie size array s
         
-        for (int greed : g) {
-            // Finds the smallest cookie size >= greed (or null if none exists)
-            Integer cookie = map.ceilingKey(greed);
-            
-            if (cookie != null) {
-                childrenSatisfied++;
-                map.put(cookie, map.get(cookie) - 1);
-                if (map.get(cookie) == 0) {
-                    map.remove(cookie);
-                }
+        while (child < g.length && cookie < s.length) {
+            if (s[cookie] >= g[child]) {
+                child++; // Cookie is big enough, satisfy this child
             }
+            cookie++; // Move to the next cookie either way
         }
         
-        return childrenSatisfied;
+        return child;
     }
 }
